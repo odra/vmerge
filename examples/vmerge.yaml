@@ -1,0 +1,38 @@
+# vmerge job file. Copy/rename to vmerge.yml (or vmerge.yaml) in the directory
+# you run vmerge from; it is picked up automatically:  ./vmerge.sh [--dry-run]
+# Relative paths are resolved relative to THIS yaml file.
+# Times: "SS", "MM:SS" or "HH:MM:SS" (quote them). A bare number = seconds.
+
+output: merged.mp4
+
+videos:
+  # Remove 5:30 -> 6:00 from part1, keep everything else.
+  - path: part1.mp4
+    cut:
+      - start: "5:30"
+        end: "6:00"
+      # more ranges allowed; short form also works:
+      # - "10:00-10:15"
+      # - "12:00-"        # drop everything from 12:00 to the end
+
+  # Use the whole file.
+  - path: part2.mp4
+
+  # Alternatively, keep ONLY some ranges (played in the listed order):
+  # - path: other.mp4
+  #   keep:
+  #     - start: "0:10"
+  #       end: "2:00"
+  #     - "3:00-3:30"
+
+# All optional. Defaults shown.
+settings:
+  # width: 1920          # default: first video's resolution
+  # height: 1080         # (others are scaled + letterboxed to match)
+  # fps: 30              # default: first video's frame rate
+  vcodec: libx264
+  crf: 18                # lower = better quality / bigger file
+  preset: medium         # ultrafast ... veryslow
+  acodec: aac
+  abitrate: 192k
+  reencode: true         # false = stream copy: fast, but cuts snap to keyframes
